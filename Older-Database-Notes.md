@@ -1,4 +1,4 @@
-iTunes Database Updates
+### iTunes Database Updates
 
 main is the database being added to
 newer is the newest database.
@@ -82,7 +82,7 @@ sqlite> SELECT * FROM songs WHERE id=350;
 sqlite> SELECT * FROM songs WHERE id=351;
 351|All That Jazz/Happy Death Men (Non-Album Track)||14080182497933194455|223|968||2|1991|334093|2004-01-05T21:49:05Z|1991-10-31T00:00:00Z|
 
-Database “Rules” When Updating
+### Database “Rules” When Updating
 
 - playCount only increases
     - if it goes to “0”, do not change.
@@ -123,7 +123,7 @@ Look at current plays.
 * Verify delta >= current
 * Verify date >= current
 
-Song History Schema
+### Song History Schema
 
 
 To get total playcounts for a song, go through play_history and sum the song_id counts. This is because a song may have been played > 1 time between recording data
@@ -180,13 +180,13 @@ gzip -cd ../itunes_backups/iTunes-2006-01-01.json.gz | grep "\"playDateUTC\"" | 
 
 Since the number is the same, it shows that every playDateUTC changed. Need to look for those removed, in case there are more songs added (as is the case for these two snapshots).
 
-Played Songs In Order
+**Played Songs In Order**
 SELECT s.name, a.name, p.date, p.delta FROM songs s, artists a, plays p WHERE s.artistid=a.id AND p.songid=s.id ORDER by p.date;
 
-Possibly Eliminate Nested SELECT statements:
+**Possibly Eliminate Nested SELECT statements:**
 SELECT last_insert_rowid(); <-> sqlite3_last_insert_rowid()
 
-More Ideas
+### More Ideas
 
 - [ ] Artists played on this day
 - [ ] Albums played on this day
@@ -194,17 +194,17 @@ More Ideas
 - [ ] Album Art play time scroller 
 - [ ] Listened to the first time today
 
-Superchunk Everything Hurts / Making a Break
+**Superchunk Everything Hurts / Making a Break**
 * -> starts as a single, becomes Disc 2 of Wild Loneliness, while the single is still around. ugh.
 * Need to add a Change Disc Count / Number feature.
 * Decide the way forward
 * iTunes-2023-02-14 is when the doubling occurred somehow or other.
 
-The Flaming Lips - All That Jazz/Happy Death Men (Non-Album Track)
+**The Flaming Lips - All That Jazz/Happy Death Men (Non-Album Track)**
 * This gets another version along side it iTunes-2015-10-01. it will also “go away” and come back as a double.
 * Perhaps need to ignore and combine plays.
 
-Wilco iTunes-2023-12-02
+**Wilco iTunes-2023-12-02**
 * Suddenly the most recent play date is lost; so weird. I think the final sql code should just not let things go backwards.
 iTunes-2023-11-30 71   Please Be Patient With Me  7      1    Wilco   4     Sky Blue Sky  7    2011-11-02T04:04:25Z  11   
 iTunes-2023-12-01 71   Please Be Patient With Me  7      1    Wilco   4     Sky Blue Sky  81   2023-11-30T20:50:33Z  12   
