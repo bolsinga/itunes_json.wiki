@@ -81,3 +81,6 @@ SELECT DISTINCT itunesid, name, artist, album, disccount FROM tracks WHERE itune
 Bogus Discnumber
 
 SELECT DISTINCT itunesid, name, artist, album, discnumber FROM tracks WHERE itunesid IN (SELECT itunesid FROM (SELECT DISTINCT discnumber, itunesid FROM TRACKS) GROUP BY itunesid HAVING COUNT(discnumber) > 1);
+
+## Find Duplicate values for all column names via shell script
+`% for C in `sqlite3 ~/Desktop/flat-dbs/11.fix.11.db "SELECT name FROM PRAGMA_TABLE_INFO('tracks') WHERE name NOT IN ('id', 'itunesid', 'tag') AND name NOT LIKE '%date%';"` ; do echo "column: $C" && sqlite3 ~/Desktop/flat-dbs/11.fix.11.db "SELECT DISTINCT itunesid, $C FROM tracks WHERE itunesid in (SELECT itunesid FROM (SELECT DISTINCT $C, itunesid FROM tracks) GROUP BY itunesid HAVING COUNT($C) > 1);" ;  done`
