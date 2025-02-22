@@ -1,6 +1,6 @@
 # Overview
 A Flat Database, which has the tags and all the relevant track information **once** for every play has been useful for learning information about the data.
-# Schema
+## Schema
 ```
 CREATE TABLE tracks (
         id INTEGER PRIMARY KEY,
@@ -27,4 +27,14 @@ CREATE TABLE tracks (
         playcount INTEGER NOT NULL,
         UNIQUE(itunesid, name, sortname, artist, sortartist, album, sortalbum, tracknumber, trackcount, disccount, discnumber, year, duration, dateadded, compilation, composer, datereleased, comments, playdate, playcount)
 );
+```
+
+## Command
+
+The following will create flat databases for each tag. It will then add the track for each flat database with its associated tag to the database with the schema above. 
+
+Need to improve the naming; they are both considered "flat databases", but they have different schema.
+
+```
+tunes query --flat --serialize-database-queries --git-directory <git> "ATTACH DATABASE '/tmp/all.db' AS a; INSERT OR IGNORE INTO a.tracks (tag, itunesid, name, sortname, artist, sortartist, album, sortalbum, tracknumber, trackcount, disccount, discnumber, year, duration, dateadded, compilation, composer, datereleased, comments, playdate, playcount) SELECT ? AS tag, itunesid, name, sortname, artist, sortartist, album, sortalbum, tracknumber, trackcount, disccount, discnumber, year, duration, dateadded, compilation, composer, datereleased, comments, playdate, playcount FROM tracks;"
 ```
