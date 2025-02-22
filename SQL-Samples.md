@@ -1,5 +1,3 @@
-# SQL Samples
-
 `SELECT DISTINCT album FROM tracks WHERE artist='The Flaming Lips' ORDER BY album;`
 
 `ORDER BY sortname`
