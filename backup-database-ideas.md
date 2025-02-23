@@ -14,7 +14,7 @@
     * [play count](https://github.com/bolsinga/itunes_json/pull/711) (lost over time)
     * duration (seems to update at irregular times)
   * Will need to repair this data as it goes into the backup db
-  * Backup db will need tables of known repairs.
+  * Backup db will need [tables of known repairs](https://github.com/bolsinga/itunes_json/issues/727).
     * When tracks are added to the backup table, they will have to be repaired by these tables.
 
 # Backup
